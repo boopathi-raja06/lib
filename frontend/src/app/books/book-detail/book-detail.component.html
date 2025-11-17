@@ -1,0 +1,39 @@
+<div class="detail-container">
+  <div class="detail-header">
+    <button (click)="goBack()" class="btn-back">← Back to Books</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading book details...</div>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && book" class="book-detail">
+    <div class="book-cover-large" [style.background-image]="book.coverUrl ? 'url(' + book.coverUrl + ')' : 'none'">
+      <div class="book-cover-placeholder" *ngIf="!book.coverUrl">📖</div>
+    </div>
+
+    <div class="book-content">
+      <h1>{{ book.title }}</h1>
+      <h2 class="author">by {{ book.author }}</h2>
+
+      <div class="book-meta">
+        <div class="meta-item">
+          <strong>Published:</strong> {{ book.publishedAt | date:'fullDate' }}
+        </div>
+        <div class="meta-item" *ngIf="book.createdAt">
+          <strong>Added to Library:</strong> {{ book.createdAt | date:'mediumDate' }}
+        </div>
+      </div>
+
+      <div class="description-section" *ngIf="book.description">
+        <h3>Description</h3>
+        <p>{{ book.description }}</p>
+      </div>
+
+      <div class="actions" *ngIf="authService.isAdmin()">
+        <button (click)="editBook()" class="btn-edit">Edit Book</button>
+        <button (click)="deleteBook()" class="btn-delete">Delete Book</button>
+      </div>
+    </div>
+  </div>
+</div>

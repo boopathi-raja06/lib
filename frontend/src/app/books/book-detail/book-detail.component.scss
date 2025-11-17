@@ -1,0 +1,176 @@
+.detail-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 20px;
+}
+
+.detail-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+.btn-back {
+  background: white;
+  color: #667eea;
+  padding: 12px 24px;
+  border: 2px solid #667eea;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    background: #667eea;
+    color: white;
+  }
+}
+
+.loading,
+.error-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.error-message {
+  color: #cc0000;
+  background: #ffe0e0;
+  border-radius: 5px;
+}
+
+.book-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-cover-large {
+  height: 500px;
+  background-color: #667eea;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .book-cover-placeholder {
+    font-size: 120px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    height: 300px;
+  }
+}
+
+.book-content {
+  padding: 40px 40px 40px 0;
+
+  @media (max-width: 768px) {
+    padding: 40px;
+  }
+
+  h1 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .author {
+    color: #667eea;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 30px 0;
+  }
+}
+
+.book-meta {
+  background: #f5f7fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+
+  .meta-item {
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #666;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #333;
+      margin-right: 8px;
+    }
+  }
+}
+
+.description-section {
+  margin-bottom: 30px;
+
+  h3 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+
+  button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-edit {
+    background: #4caf50;
+    color: white;
+
+    &:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+  }
+
+  .btn-delete {
+    background: #f44336;
+    color: white;
+
+    &:hover {
+      background: #da190b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+    }
+  }
+}
